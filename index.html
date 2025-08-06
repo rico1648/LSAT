@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSAT Logical Reasoning Quiz</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background: #f2f4f7;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #1a237e;
+    }
+    .question {
+      margin-top: 20px;
+    }
+    .choices label {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #f9f9f9;
+    }
+    .timer {
+      font-weight: bold;
+      color: white;
+      background: #d32f2f;
+      padding: 6px 10px;
+      border-radius: 20px;
+      float: right;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      background: #1a73e8;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0f5ac6;
+    }
+    .results {
+      background: #e8f5e9;
+      border-left: 4px solid #388e3c;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+    @media (max-width: 600px) {
+      .container {
+        margin: 10px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="quiz-container">
+  <h1>LSAT Logical Reasoning Quiz</h1>
+  <div id="intro">
+    <p>The LSAT Logical Reasoning section measures your ability to evaluate, analyze, and complete arguments. In this quiz, you’ll answer 5 questions under time pressure, with just 60 seconds per question. Good luck!</p>
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      question: "Employees in Department X are consistently promoted faster than those in Department Y. Therefore, Department X must have better performers.",
+      prompt: "Which of the following, if true, most seriously weakens the argument?",
+      choices: [
+        "A. Department Y has fewer leadership positions available.",
+        "B. Department X conducts performance reviews more frequently.",
+        "C. Promotions in Department Y require external approvals.",
+        "D. Department Y has a lower turnover rate."
+      ],
+      correct: 0,
+      explanation: "The argument assumes promotions reflect performance. If Department Y simply has fewer opportunities, then the conclusion doesn’t follow."
+    },
+    {
+      question: "Engagement scores rose after the new hybrid policy. Therefore, the policy improved engagement.",
+      prompt: "Which of the following exposes a flaw in the reasoning?",
+      choices: [
+        "A. Scores were already rising before the policy.",
+        "B. Most employees like remote work.",
+        "C. Managers conducted more 1-on-1s.",
+        "D. Engagement scores are self-reported."
+      ],
+      correct: 0,
+      explanation: "This is a classic correlation vs causation flaw. If scores were already rising, the policy may not be the cause."
+    },
+    {
+      question: "Complaints about management dropped after training. So, the training improved leadership.",
+      prompt: "Which of the following, if true, weakens the conclusion?",
+      choices: [
+        "A. Training included conflict resolution.",
+        "B. Employees stopped trusting HR’s complaint process.",
+        "C. Fewer managers left the company.",
+        "D. Employees were surveyed anonymously."
+      ],
+      correct: 1,
+      explanation: "If people stopped reporting, fewer complaints doesn't mean better leadership."
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let timer;
+  let timeLeft = 60;
+
+  function startQuiz() {
+    document.getElementById("intro").style.display = "none";
+    showQuestion();
+  }
+
+  function showQuestion() {
+    if (current >= questions.length) return showResults();
+
+    const q = questions[current];
+    const container = document.getElementById("quiz-container");
+
+    container.innerHTML = `
+      <div class="timer" id="timer">${timeLeft}s</div>
+      <h2>Question ${current + 1}</h2>
+      <p><strong>${q.question}</strong></p>
+      <p>${q.prompt}</p>
+      <div class="choices">
+        ${q.choices.map((c, i) => `
+          <label>
+            <input type="radio" name="choice" value="${i}"> ${c}
+          </label>
+        `).join('')}
+      </div>
+      <button onclick="submitAnswer()">Submit</button>
+    `;
+
+    timeLeft = 60;
+    timer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("timer").innerText = `${timeLeft}s`;
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        submitAnswer(true);
+      }
+    }, 1000);
+  }
+
+  function submitAnswer(timeout = false) {
+    clearInterval(timer);
+    const selected = document.querySelector("input[name='choice']:checked");
+    const userChoice = selected ? parseInt(selected.value) : -1;
+    const q = questions[current];
+    const correct = userChoice === q.correct;
+
+    if (correct) score++;
+
+    document.getElementById("quiz-container").innerHTML = `
+      <h2>Question ${current + 1} Explanation</h2>
+      <p><strong>Your answer:</strong> ${userChoice >= 0 ? q.choices[userChoice] : 'No answer'}</p>
+      <p><strong>Correct answer:</strong> ${q.choices[q.correct]}</p>
+      <p><em>${q.explanation}</em></p>
+      <button onclick="nextQuestion()">Next</button>
+    `;
+  }
+
+  function nextQuestion() {
+    current++;
+    showQuestion();
+  }
+
+  function showResults() {
+    document.getElementById("quiz-container").innerHTML = `
+      <h1>Quiz Complete</h1>
+      <div class="results">
+        <p><strong>Your score:</strong> ${score} / ${questions.length}</p>
+        <p><strong>Great job!</strong> Want to try again or share with a friend?</p>
+      </div>
+      <button onclick="location.reload()">Restart Quiz</button>
+    `;
+  }
+</script>
+
+</body>
+</html>
