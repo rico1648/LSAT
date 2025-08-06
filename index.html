@@ -1,3 +1,4 @@
+<!-- Save as lsat-quiz.html and open in browser -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,7 +79,7 @@
 <div class="container" id="quiz-container">
   <h1>LSAT Logical Reasoning Quiz</h1>
   <div id="intro">
-    <p>The LSAT Logical Reasoning section measures your ability to evaluate, analyze, and complete arguments. In this quiz, you’ll answer 5 questions under time pressure, with just 60 seconds per question. Good luck!</p>
+    <p>This quiz reflects the LSAT Logical Reasoning section. You'll face 5 timed questions (60 seconds each) focused on evaluating workplace assumptions, causal claims, and HR logic.</p>
     <button onclick="startQuiz()">Start Quiz</button>
   </div>
 </div>
@@ -95,7 +96,7 @@
         "D. Department Y has a lower turnover rate."
       ],
       correct: 0,
-      explanation: "The argument assumes promotions reflect performance. If Department Y simply has fewer opportunities, then the conclusion doesn’t follow."
+      explanation: "Fewer leadership roles in Dept Y means slower promotions may not reflect performance — the assumption breaks down."
     },
     {
       question: "Engagement scores rose after the new hybrid policy. Therefore, the policy improved engagement.",
@@ -107,19 +108,43 @@
         "D. Engagement scores are self-reported."
       ],
       correct: 0,
-      explanation: "This is a classic correlation vs causation flaw. If scores were already rising, the policy may not be the cause."
+      explanation: "If scores were already rising, you can't conclude that the policy caused it — that's a correlation vs causation error."
     },
     {
-      question: "Complaints about management dropped after training. So, the training improved leadership.",
+      question: "Complaints about management dropped after leadership training. So, the training improved leadership.",
       prompt: "Which of the following, if true, weakens the conclusion?",
       choices: [
-        "A. Training included conflict resolution.",
-        "B. Employees stopped trusting HR’s complaint process.",
-        "C. Fewer managers left the company.",
-        "D. Employees were surveyed anonymously."
+        "A. Training included conflict resolution modules.",
+        "B. Employees stopped trusting HR's complaint process.",
+        "C. Managers were evaluated post-training.",
+        "D. Most managers completed the training."
       ],
       correct: 1,
-      explanation: "If people stopped reporting, fewer complaints doesn't mean better leadership."
+      explanation: "If people stopped reporting, complaint data becomes unreliable. Less complaints doesn’t mean better leadership."
+    },
+    {
+      question: "70% of employees report satisfaction with their manager. Therefore, most managers are effective.",
+      prompt: "Which of the following most undermines this conclusion?",
+      choices: [
+        "A. The survey was conducted anonymously.",
+        "B. Some managers have many more employees than others.",
+        "C. The survey excluded part-time staff.",
+        "D. Managers were trained after the survey."
+      ],
+      correct: 1,
+      explanation: "If one popular manager has a lot of staff, it can skew the data and invalidate the generalization."
+    },
+    {
+      question: "Exit interviews cite 'career advancement' as the top reason for leaving. So, a promotion policy will improve retention.",
+      prompt: "Which of the following, if true, most weakens the conclusion?",
+      choices: [
+        "A. Some employees left due to relocation.",
+        "B. Compensation was actually the deciding factor for many.",
+        "C. Promotions require leadership sign-off.",
+        "D. Most employees prefer internal mobility programs."
+      ],
+      correct: 1,
+      explanation: "If compensation is the actual reason, then adding a promotion policy won’t address the core issue."
     }
   ];
 
@@ -175,7 +200,7 @@
     if (correct) score++;
 
     document.getElementById("quiz-container").innerHTML = `
-      <h2>Question ${current + 1} Explanation</h2>
+      <h2>Explanation</h2>
       <p><strong>Your answer:</strong> ${userChoice >= 0 ? q.choices[userChoice] : 'No answer'}</p>
       <p><strong>Correct answer:</strong> ${q.choices[q.correct]}</p>
       <p><em>${q.explanation}</em></p>
@@ -193,7 +218,7 @@
       <h1>Quiz Complete</h1>
       <div class="results">
         <p><strong>Your score:</strong> ${score} / ${questions.length}</p>
-        <p><strong>Great job!</strong> Want to try again or share with a friend?</p>
+        <p><strong>Nice work!</strong> Want to try again?</p>
       </div>
       <button onclick="location.reload()">Restart Quiz</button>
     `;
